@@ -64,7 +64,7 @@ fun BiometricSessionScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
-            text = "Seguridad Biométrica y Sesión (100%)",
+            text = "Seguridad Biométrica y Sesión",
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
         )
