@@ -138,6 +138,6 @@ class KtorBiometricRemoteDataSource(
     }
 
     companion object {
-        const val DEFAULT_BASE_URL = "https://name-parameter-panama.ngrok-free.dev"
+        const val DEFAULT_BASE_URL = "http://68.211.145.54:8080"
     }
 }
