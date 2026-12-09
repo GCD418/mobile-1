@@ -1,27 +1,28 @@
 package gcd.testing.firstproject.di
 
-import gcd.testing.firstproject.config.AppDatabase
-import gcd.testing.firstproject.collaborativetasks.data.datasource.CollaborativeTaskDataSource
-import gcd.testing.firstproject.collaborativetasks.data.datasource.FirebaseCollaborativeTaskDataSource
-import gcd.testing.firstproject.collaborativetasks.data.preferences.SharedPreferencesTaskNotificationPreferences
-import gcd.testing.firstproject.collaborativetasks.data.service.FirebaseTaskAddedNotificationService
-import gcd.testing.firstproject.collaborativetasks.data.service.TaskAddedNotificationService
-import gcd.testing.firstproject.collaborativetasks.domain.repository.TaskNotificationPreferences
-import gcd.testing.firstproject.collaborativetasks.data.logging.AndroidTaskLogger
-import gcd.testing.firstproject.collaborativetasks.data.logging.TaskLogger
-import gcd.testing.firstproject.collaborativetasks.data.repository.CollaborativeTaskRepositoryImpl
-import gcd.testing.firstproject.collaborativetasks.domain.repository.CollaborativeTaskRepository
-import gcd.testing.firstproject.getDatabaseBuilder
+import gcd.testing.firstproject.core.auth.AuthRepository
+import gcd.testing.firstproject.core.auth.FirebaseAuthRepository
+import gcd.testing.firstproject.core.config.FirebaseRemoteConfigRepository
+import gcd.testing.firstproject.core.config.RemoteConfigRepository
+import gcd.testing.firstproject.core.locale.LocalePreferences
+import gcd.testing.firstproject.core.locale.SharedPreferencesLocalePreferences
+import gcd.testing.firstproject.core.notifications.FirebasePlanNotificationService
+import gcd.testing.firstproject.core.notifications.NotificationPreferences
+import gcd.testing.firstproject.core.notifications.PlanNotificationService
+import gcd.testing.firstproject.core.notifications.SharedPreferencesNotificationPreferences
+import gcd.testing.firstproject.groups.data.datasource.FirebaseGroupDataSource
+import gcd.testing.firstproject.groups.data.datasource.GroupRemoteDataSource
+import gcd.testing.firstproject.plans.data.datasource.FirebasePlanDataSource
+import gcd.testing.firstproject.plans.data.datasource.PlanRemoteDataSource
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
 actual fun platformModule(): Module = module {
-    single<AppDatabase> {
-        getDatabaseBuilder(get()).build()
-    }
-    single<CollaborativeTaskDataSource> { FirebaseCollaborativeTaskDataSource() }
-    single<TaskLogger> { AndroidTaskLogger() }
-    single<CollaborativeTaskRepository> { CollaborativeTaskRepositoryImpl(get(), get()) }
-    single<TaskNotificationPreferences> { SharedPreferencesTaskNotificationPreferences(get()) }
-    single<TaskAddedNotificationService> { FirebaseTaskAddedNotificationService(get(), get()) }
+    single<RemoteConfigRepository> { FirebaseRemoteConfigRepository() }
+    single<AuthRepository> { FirebaseAuthRepository(get()) }
+    single<LocalePreferences> { SharedPreferencesLocalePreferences(get()) }
+    single<NotificationPreferences> { SharedPreferencesNotificationPreferences(get()) }
+    single<PlanNotificationService> { FirebasePlanNotificationService(get(), get()) }
+    single<GroupRemoteDataSource> { FirebaseGroupDataSource() }
+    single<PlanRemoteDataSource> { FirebasePlanDataSource() }
 }

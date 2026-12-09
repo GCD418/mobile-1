@@ -1,6 +1,7 @@
 package gcd.testing.firstproject
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -8,24 +9,42 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import gcd.testing.firstproject.collaborativetasks.domain.model.TaskNotificationContract
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import gcd.testing.firstproject.core.notifications.PlanNotificationContract
 
 class MainActivity : ComponentActivity() {
     private val notificationPermissionRequest =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
+    private var deepLinkPlanId by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        val openTasksOnStart = intent.getBooleanExtra(TaskNotificationContract.OPEN_TASKS_EXTRA, false)
+        deepLinkPlanId = extractPlanId(intent)
         setContent {
-            App(openTasksOnStart = openTasksOnStart)
+            PlanSyncApp(
+                initialPlanId = deepLinkPlanId,
+                onDeepLinkConsumed = { deepLinkPlanId = null },
+            )
         }
         requestNotificationPermissionIfNeeded()
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        extractPlanId(intent)?.let { planId ->
+            deepLinkPlanId = planId
+        }
+    }
+
+    private fun extractPlanId(intent: Intent?): String? =
+        intent?.getStringExtra(PlanNotificationContract.OPEN_PLAN_ID_EXTRA)
+            ?.takeIf { it.isNotBlank() }
 
     private fun requestNotificationPermissionIfNeeded() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -34,10 +53,4 @@ class MainActivity : ComponentActivity() {
             notificationPermissionRequest.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
-}
-
-@Preview
-@Composable
-fun AppAndroidPreview() {
-    App()
 }

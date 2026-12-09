@@ -5,19 +5,20 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed class NavRoute {
     @Serializable
-    object SignIn: NavRoute()
-    @Serializable
-    object UserInformation: NavRoute()
+    data object Dashboard : NavRoute()
 
     @Serializable
-    object Weather: NavRoute()
+    data object CreateGroup : NavRoute()
 
     @Serializable
-    object Dollar: NavRoute()
+    data object JoinGroup : NavRoute()
 
     @Serializable
-    object Exchange: NavRoute()
+    data class GroupDetail(val groupId: String, val justCreated: Boolean = false, val justJoined: Boolean = false) : NavRoute()
 
     @Serializable
-    object CollaborativeTasks: NavRoute()
+    data class PlanDetail(val planId: String) : NavRoute()
+
+    @Serializable
+    data class LocationPicker(val planId: String? = null) : NavRoute()
 }

@@ -8,4 +8,4 @@ class AndroidPlatform : Platform {
 
 actual fun getPlatform(): Platform = AndroidPlatform()
 
-actual fun isCollaborativeTaskFeatureEnabled(): Boolean = true
+actual fun currentEpochMillis(): Long = System.currentTimeMillis()

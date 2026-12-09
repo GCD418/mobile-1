@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_display_name">PlanSync</string>
+
+    <!-- Navigation & Common -->
+    <string name="nav_home">Inicio</string>
+    <string name="nav_plans">Planes</string>
+    <string name="nav_explore">Explorar</string>
+    <string name="action_back">Volver</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_dismiss">Cerrar</string>
+    <string name="action_open">Abrir</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_greeting">Hola de nuevo</string>
+    <string name="dashboard_your_groups">Tus Grupos</string>
+    <string name="dashboard_join_with_code">Unirse con código</string>
+    <string name="dashboard_new_group">Nuevo Grupo</string>
+    <string name="dashboard_empty_groups">Crea o únete a un grupo para empezar a coordinar con amigos.</string>
+    <string name="dashboard_upcoming_plans">Próximos Planes</string>
+    <string name="dashboard_empty_plans">Aún no hay planes. ¡Abre un grupo para proponer el primero!</string>
+    <string name="dashboard_pending_votes">Votaciones Pendientes</string>
+    <string name="dashboard_active_badge">%1$d activas</string>
+    <string name="dashboard_voted_progress">%1$d/%2$d votaron</string>
+    <string name="dashboard_members_count">%1$d miembros</string>
+    <string name="dashboard_member_single">1 miembro</string>
+    <string name="dashboard_notifications_on">Notificaciones activas</string>
+    <string name="dashboard_notifications_muted">Notificaciones silenciadas</string>
+    <string name="dashboard_remote_config_summary">Límites · Máx %1$d miembros/grupo · %2$d planes/grupo</string>
+
+    <!-- Profile Dialog -->
+    <string name="profile_dialog_title">Tu Nombre Visible</string>
+    <string name="profile_dialog_subtitle">Tus amigos verán este nombre cuando votes o crees planes.</string>
+    <string name="profile_name_label">Nombre</string>
+    <string name="profile_name_placeholder">ej. Alex Rivera</string>
+    <string name="profile_language_label">Idioma</string>
+    <string name="language_system">Auto</string>
+    <string name="language_en">EN</string>
+    <string name="language_es">ES</string>
+
+    <!-- Status Badges -->
+    <string name="status_voting">VOTACIÓN</string>
+    <string name="status_confirmed">CONFIRMADO</string>
+    <string name="badge_leading">LÍDER</string>
+    <string name="badge_live">EN VIVO</string>
+
+    <!-- Create / Join Group -->
+    <string name="group_create_title">Crear Grupo</string>
+    <string name="group_join_title">Unirse a un Grupo</string>
+    <string name="group_create_hero_title">Reúne a tu grupo</string>
+    <string name="group_create_hero_subtitle">Ponle nombre a tu grupo y obtén un código de invitación para compartir.</string>
+    <string name="group_join_hero_title">¿Tienes una invitación?</string>
+    <string name="group_join_hero_subtitle">Ingresa el código de %1$d caracteres (máx. %2$d miembros/grupo).</string>
+    <string name="group_name_label">Nombre del grupo</string>
+    <string name="group_name_placeholder">ej. El Equipo del Domingo</string>
+    <string name="group_desc_label">Descripción (opcional)</string>
+    <string name="group_desc_placeholder">¿Qué los reúne?</string>
+    <string name="group_icon_label">Ícono del grupo</string>
+    <string name="group_icon_crew">Amigos</string>
+    <string name="group_icon_food">Comida</string>
+    <string name="group_icon_movies">Cine</string>
+    <string name="group_icon_outdoors">Aire libre</string>
+    <string name="group_invite_code_label">Código de invitación</string>
+    <string name="group_invite_code_placeholder">CREW24</string>
+    <string name="group_create_cta">Crear Grupo y Obtener Código</string>
+    <string name="group_join_cta">Unirse al Grupo</string>
+    <string name="group_switch_to_join">¿Ya tienes un código? Únete a un grupo</string>
+    <string name="group_switch_to_create">Crear un grupo en su lugar</string>
+
+    <!-- Group Detail -->
+    <string name="group_detail_title">Detalles del Grupo</string>
+    <string name="group_detail_capacity">%1$d / %2$d miembros</string>
+    <string name="group_invite_section_title">Código de invitación</string>
+    <string name="group_invite_section_desc">Comparte este código para que tus amigos entren al grupo.</string>
+    <string name="group_plans_section_title">Planes del grupo</string>
+    <string name="group_plans_empty">Sin planes aún. ¡Crea el primer plan para tu grupo!</string>
+    <string name="group_new_plan_cta">Crear Plan</string>
+    <string name="group_plan_title_label">Título del plan</string>
+    <string name="group_plan_title_placeholder">ej. Cena del Viernes</string>
+    <string name="group_plan_options_label">Opciones de fecha (%1$d/%2$d)</string>
+    <string name="group_plan_add_option">Agregar Opción de Fecha</string>
+    <string name="group_plan_day_placeholder">Día (ej. Domingo)</string>
+    <string name="group_plan_date_placeholder">Fecha (ej. 16 Ago)</string>
+    <string name="group_plan_time_placeholder">Hora (ej. 6:30 PM)</string>
+    <string name="group_plan_submit">Publicar Plan</string>
+
+    <!-- Plan Detail -->
+    <string name="plan_detail_title">Detalles del Plan</string>
+    <string name="plan_created_by">Creado por %1$s</string>
+    <string name="plan_vote_section_title">Votar por una Fecha</string>
+    <string name="plan_votes_cast">%1$d votos</string>
+    <string name="plan_confirm_leading_cta">Confirmar Fecha Líder</string>
+    <string name="plan_confirmed_label">Fecha Confirmada</string>
+    <string name="plan_proposed_location">Lugar Propuesto</string>
+    <string name="plan_suggest_location">Sugerir Lugar</string>
+    <string name="plan_no_venue_yet">Sin lugar propuesto aún. ¡Toca Sugerir Lugar para elegir uno!</string>
+    <string name="plan_venue_disabled_note">Las sugerencias de lugares están desactivadas por Remote Config.</string>
+
+    <!-- Location Picker -->
+    <string name="location_choose_title">Elegir Ubicación</string>
+    <string name="location_search_placeholder">Buscar lugares, restaurantes...</string>
+    <string name="location_nearby_header">Lugares Cercanos Destacados</string>
+    <string name="location_results_for">Resultados para \"%1$s\"</string>
+    <string name="location_found_count">%1$d encontrados</string>
+    <string name="location_custom_toggle">Proponer un lugar personalizado</string>
+    <string name="location_custom_name_label">Nombre del lugar</string>
+    <string name="location_custom_name_placeholder">ej. Terraza Central</string>
+    <string name="location_custom_addr_label">Dirección o nota</string>
+    <string name="location_custom_addr_placeholder">ej. Av. Principal 120</string>
+    <string name="location_propose_cta">Fijar Pin y Proponer</string>
+    <string name="location_empty_results">Ningún lugar coincide con tu búsqueda</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Actualizaciones de Planes</string>
+    <string name="notification_new_plan_title">Nuevo plan en %1$s</string>
+    <string name="notification_new_plan_body">%1$s creó \"%2$s\". ¡Toca para votar!</string>
+    <string name="notification_push_fallback_body">Abre PlanSync para revisar tus planes grupales.</string>
+    <string name="banner_new_plan">%1$s en %2$s: %3$s</string>
+
+    <!-- Messages & Errors -->
+    <string name="msg_empty_group_name">Por favor ingresa el nombre del grupo.</string>
+    <string name="msg_invalid_invite_code">Ingresa un código válido de %1$d caracteres.</string>
+    <string name="msg_group_not_found">No se encontró un grupo con el código %1$s.</string>
+    <string name="msg_group_full">Este grupo alcanzó su capacidad máxima (%1$d miembros).</string>
+    <string name="msg_group_created">¡Grupo creado! Comparte el código con tus amigos.</string>
+    <string name="msg_group_joined">¡Bienvenido! Te uniste al grupo.</string>
+    <string name="msg_already_in_group">Ya eres miembro de este grupo.</string>
+    <string name="msg_invite_copied">Código copiado al portapapeles.</string>
+    <string name="msg_empty_plan_title">Por favor ingresa un título para el plan.</string>
+    <string name="msg_empty_date_options">Agrega al menos una opción de fecha.</string>
+    <string name="msg_plan_limit_reached">Este grupo alcanzó el límite de %1$d planes activos.</string>
+    <string name="msg_date_options_limit">Puedes agregar hasta %1$d opciones de fecha por plan.</string>
+    <string name="msg_venue_suggestions_disabled">Las sugerencias de lugares están desactivadas.</string>
+    <string name="msg_empty_venue_name">Por favor ingresa el nombre del lugar.</string>
+    <string name="msg_venue_proposed">¡Ubicación propuesta para el grupo!</string>
+    <string name="msg_date_confirmed">¡Fecha del plan confirmada!</string>
+    <string name="msg_empty_display_name">El nombre visible no puede estar vacío.</string>
+    <string name="msg_profile_updated">Nombre actualizado.</string>
+    <string name="msg_unexpected_error">Ocurrió un error. Intenta de nuevo.</string>
+</resources>

@@ -1,27 +1,44 @@
 package gcd.testing.firstproject.di
 
-import gcd.testing.firstproject.dollar.domain.usecase.AddDollarQuoteUseCase
-import gcd.testing.firstproject.dollar.domain.usecase.GetDollarQuotesUseCase
-import gcd.testing.firstproject.dollar.domain.usecase.ObserveExchangeUseCase
-import gcd.testing.firstproject.collaborativetasks.domain.usecase.GetTaskNotificationsMutedUseCase
-import gcd.testing.firstproject.collaborativetasks.domain.usecase.ObserveCollaborativeTasksUseCase
-import gcd.testing.firstproject.collaborativetasks.domain.usecase.ObserveCompletedTaskCountUseCase
-import gcd.testing.firstproject.collaborativetasks.domain.usecase.SetCollaborativeTaskCompletionUseCase
-import gcd.testing.firstproject.collaborativetasks.domain.usecase.SetTaskNotificationsMutedUseCase
-import gcd.testing.firstproject.userinformation.domain.usecase.FindAliasUseCase
-import gcd.testing.firstproject.weather.domain.usecase.GetCurrentWeatherUseCase
+import gcd.testing.firstproject.core.auth.EnsureSignedInUseCase
+import gcd.testing.firstproject.core.auth.UpdateDisplayNameUseCase
+import gcd.testing.firstproject.core.config.ObserveRemoteConfigUseCase
+import gcd.testing.firstproject.core.config.RefreshRemoteConfigUseCase
+import gcd.testing.firstproject.core.locale.SetAppLanguageUseCase
+import gcd.testing.firstproject.core.notifications.ToggleNotificationsMutedUseCase
+import gcd.testing.firstproject.groups.domain.usecase.CreateGroupUseCase
+import gcd.testing.firstproject.groups.domain.usecase.JoinGroupByCodeUseCase
+import gcd.testing.firstproject.groups.domain.usecase.ObserveGroupDetailUseCase
+import gcd.testing.firstproject.groups.domain.usecase.ObserveUserGroupsUseCase
+import gcd.testing.firstproject.currentEpochMillis
+import gcd.testing.firstproject.plans.domain.usecase.CalculateVoteStatsUseCase
+import gcd.testing.firstproject.plans.domain.usecase.ConfirmPlanDateUseCase
+import gcd.testing.firstproject.plans.domain.usecase.CreatePlanUseCase
+import gcd.testing.firstproject.plans.domain.usecase.ObserveGroupPlansUseCase
+import gcd.testing.firstproject.plans.domain.usecase.ObservePlanDetailUseCase
+import gcd.testing.firstproject.plans.domain.usecase.ProposeVenueUseCase
+import gcd.testing.firstproject.plans.domain.usecase.VoteDateOptionUseCase
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
 val domainModule = module {
-    singleOf(::FindAliasUseCase)
-    singleOf(::GetCurrentWeatherUseCase)
-    singleOf(::GetDollarQuotesUseCase)
-    singleOf(::AddDollarQuoteUseCase)
-    singleOf(::ObserveExchangeUseCase)
-    singleOf(::ObserveCollaborativeTasksUseCase)
-    singleOf(::ObserveCompletedTaskCountUseCase)
-    singleOf(::SetCollaborativeTaskCompletionUseCase)
-    singleOf(::GetTaskNotificationsMutedUseCase)
-    singleOf(::SetTaskNotificationsMutedUseCase)
+    singleOf(::EnsureSignedInUseCase)
+    singleOf(::UpdateDisplayNameUseCase)
+    singleOf(::ObserveRemoteConfigUseCase)
+    singleOf(::RefreshRemoteConfigUseCase)
+    singleOf(::SetAppLanguageUseCase)
+    singleOf(::ToggleNotificationsMutedUseCase)
+
+    singleOf(::ObserveUserGroupsUseCase)
+    singleOf(::ObserveGroupDetailUseCase)
+    singleOf(::CreateGroupUseCase)
+    singleOf(::JoinGroupByCodeUseCase)
+
+    singleOf(::CalculateVoteStatsUseCase)
+    single { CreatePlanUseCase(get(), get(), ::currentEpochMillis) }
+    singleOf(::ObserveGroupPlansUseCase)
+    singleOf(::ObservePlanDetailUseCase)
+    singleOf(::VoteDateOptionUseCase)
+    singleOf(::ConfirmPlanDateUseCase)
+    singleOf(::ProposeVenueUseCase)
 }

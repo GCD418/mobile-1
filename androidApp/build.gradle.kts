@@ -11,11 +11,10 @@ kotlin {
         jvmTarget = JvmTarget.JVM_11
     }
 }
+
 dependencies {
     implementation(project(":shared"))
-
     implementation(libs.androidx.activity.compose)
-
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
 }
@@ -33,23 +32,25 @@ android {
     }
 
     flavorDimensions += "environment"
-    productFlavors{
+    productFlavors {
         create("dev") {
             dimension = "environment"
             applicationIdSuffix = ".dev"
-            resValue("string", "app_name", "app-dev")
+            resValue("string", "app_name", "PlanSync Dev")
         }
         create("prod") {
             dimension = "environment"
             applicationIdSuffix = ".app"
-            resValue("string", "app_name", "app-prod")
+            resValue("string", "app_name", "PlanSync")
         }
     }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -59,10 +60,12 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
     buildFeatures {
         compose = true
         resValues = true
