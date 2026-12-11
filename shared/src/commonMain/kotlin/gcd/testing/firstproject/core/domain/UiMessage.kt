@@ -15,6 +15,7 @@ sealed interface UiMessage {
     data object InviteCodeCopied : UiMessage
     data object EmptyPlanTitle : UiMessage
     data object EmptyDateOptions : UiMessage
+    data object PastDateTimeNotAllowed : UiMessage
     data class PlanLimitReached(val maxPlans: Int) : UiMessage
     data class DateOptionsLimitReached(val maxOptions: Int) : UiMessage
     data object VenueSuggestionsDisabled : UiMessage

@@ -10,6 +10,7 @@ data class DraftDateOption(
     val dayLabel: String,
     val dateLabel: String,
     val timeLabel: String,
+    val scheduledAtMillis: Long? = null,
 )
 
 data class GroupDetailState(
@@ -27,17 +28,19 @@ data class GroupDetailState(
     val maxDateOptionsPerPlan: Int = AppRemoteConfig.DEFAULT_MAX_DATE_OPTIONS_PER_PLAN,
 ) {
     companion object {
-        fun defaultDraftOptions(): List<DraftDateOption> = listOf(
-            DraftDateOption(id = "opt_1", dayLabel = "Friday", dateLabel = "Aug 14", timeLabel = "7:00 PM"),
-            DraftDateOption(id = "opt_2", dayLabel = "Saturday", dateLabel = "Aug 15", timeLabel = "7:30 PM"),
-        )
+        fun defaultDraftOptions(): List<DraftDateOption> = emptyList()
     }
 }
 
 sealed interface GroupDetailEvents {
     data object ToggleCreatePlan : GroupDetailEvents
     data class OnPlanTitleChanged(val value: String) : GroupDetailEvents
-    data class AddDraftDateOption(val dayLabel: String, val dateLabel: String, val timeLabel: String) : GroupDetailEvents
+    data class AddDraftDateOption(
+        val dayLabel: String,
+        val dateLabel: String,
+        val timeLabel: String,
+        val scheduledAtMillis: Long? = null,
+    ) : GroupDetailEvents
     data class RemoveDraftDateOption(val optionId: String) : GroupDetailEvents
     data object SubmitCreatePlan : GroupDetailEvents
     data object OnCopyInviteCode : GroupDetailEvents

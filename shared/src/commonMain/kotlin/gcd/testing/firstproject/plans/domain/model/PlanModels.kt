@@ -16,6 +16,7 @@ data class DateOption(
     val dayLabel: String,
     val dateLabel: String,
     val timeLabel: String,
+    val scheduledAtMillis: Long? = null,
     val voterIds: List<String> = emptyList(),
     val voterNames: Map<String, String> = emptyMap(),
 )

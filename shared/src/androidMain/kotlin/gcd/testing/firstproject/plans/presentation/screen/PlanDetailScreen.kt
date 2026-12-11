@@ -202,6 +202,7 @@ fun PlanDetailScreen(
                         percentage = stats?.percentage ?: 0,
                         selected = isSelected,
                         isLeading = stats?.isLeading == true,
+                        leadingLabel = str(R.string.badge_leading),
                         enabled = !state.isUpdating,
                         onClick = { onEvent(PlanDetailEvents.OnVoteOption(option.id)) },
                     )

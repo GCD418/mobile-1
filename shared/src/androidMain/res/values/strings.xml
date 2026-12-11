@@ -24,6 +24,7 @@
     <string name="dashboard_pending_votes">Pending Votes</string>
     <string name="dashboard_active_badge">%1$d active</string>
     <string name="dashboard_voted_progress">%1$d/%2$d voted</string>
+    <string name="dashboard_plan_options_meta">%1$s · %2$d options</string>
     <string name="dashboard_members_count">%1$d members</string>
     <string name="dashboard_member_single">1 member</string>
     <string name="dashboard_notifications_on">Notifications active</string>
@@ -43,7 +44,7 @@
     <!-- Status Badges -->
     <string name="status_voting">VOTING</string>
     <string name="status_confirmed">CONFIRMED</string>
-    <string name="badge_leading">LEADING</string>
+    <string name="badge_leading">Leading Date</string>
     <string name="badge_live">LIVE</string>
 
     <!-- Create / Join Group -->
@@ -80,10 +81,13 @@
     <string name="group_plan_title_label">Plan title</string>
     <string name="group_plan_title_placeholder">e.g. Friday Dinner</string>
     <string name="group_plan_options_label">Date options (%1$d/%2$d)</string>
-    <string name="group_plan_add_option">Add Date Option</string>
-    <string name="group_plan_day_placeholder">Day (e.g. Sunday)</string>
-    <string name="group_plan_date_placeholder">Date (e.g. Aug 16)</string>
-    <string name="group_plan_time_placeholder">Time (e.g. 6:30 PM)</string>
+    <string name="group_plan_options_count">%1$d date options</string>
+    <string name="group_plan_pick_datetime">Pick Date &amp; Time</string>
+    <string name="picker_select_date_title">Select Date</string>
+    <string name="picker_select_time_title">Select Time</string>
+    <string name="picker_next">Next</string>
+    <string name="picker_confirm">Confirm</string>
+    <string name="group_plan_no_options_hint">Add at least one upcoming date &amp; time option.</string>
     <string name="group_plan_submit">Publish Plan</string>
 
     <!-- Plan Detail -->
@@ -130,6 +134,7 @@
     <string name="msg_invite_copied">Invite code copied to clipboard.</string>
     <string name="msg_empty_plan_title">Please enter a plan title.</string>
     <string name="msg_empty_date_options">Add at least one date option.</string>
+    <string name="msg_past_date_time">You cannot select a date or time in the past.</string>
     <string name="msg_plan_limit_reached">This group reached the limit of %1$d active plans.</string>
     <string name="msg_date_options_limit">You can add up to %1$d date options per plan.</string>
     <string name="msg_venue_suggestions_disabled">Venue suggestions are currently disabled.</string>

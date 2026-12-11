@@ -1,6 +1,7 @@
 package gcd.testing.firstproject.di
 
 import gcd.testing.firstproject.core.domain.UiMessage
+import gcd.testing.firstproject.currentEpochMillis
 import gcd.testing.firstproject.dashboard.presentation.viewmodel.DashboardViewModel
 import gcd.testing.firstproject.groups.presentation.viewmodel.GroupDetailViewModel
 import gcd.testing.firstproject.groups.presentation.viewmodel.GroupFormMode
@@ -31,6 +32,7 @@ val presentationModule = module {
             observeGroupDetail = get(),
             observeGroupPlans = get(),
             createPlan = get(),
+            currentTimeMillis = ::currentEpochMillis,
         )
     }
     viewModel { (planId: String) ->

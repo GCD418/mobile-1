@@ -1,5 +1,6 @@
 package gcd.testing.firstproject
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -18,7 +19,7 @@ fun PlanSyncApp(
     val selectedLanguage by localePreferences.selectedLanguage.collectAsStateWithLifecycle()
 
     ProvideAppLocale(language = selectedLanguage) {
-        PlanSyncTheme(darkTheme = true) {
+        PlanSyncTheme(darkTheme = isSystemInDarkTheme()) {
             AppNavHost(
                 initialPlanId = initialPlanId,
                 onDeepLinkConsumed = onDeepLinkConsumed,

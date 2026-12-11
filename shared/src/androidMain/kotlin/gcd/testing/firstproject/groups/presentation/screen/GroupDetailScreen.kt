@@ -14,9 +14,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import gcd.testing.firstproject.core.locale.LocalLocalizedContext
 import gcd.testing.firstproject.core.locale.resolve
 import gcd.testing.firstproject.core.locale.str
 import gcd.testing.firstproject.groups.domain.model.GroupIconType
@@ -45,7 +54,13 @@ import gcd.testing.plansync.designsystem.components.surfaces.AppSurface
 import gcd.testing.plansync.designsystem.components.surfaces.AppSurfaceVariant
 import gcd.testing.plansync.designsystem.icons.PlanSyncIcons
 import gcd.testing.plansync.designsystem.theme.PlanSyncTheme
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GroupDetailScreen(
     state: GroupDetailState,
@@ -55,10 +70,11 @@ fun GroupDetailScreen(
     val colors = PlanSyncTheme.colors
     val typography = PlanSyncTheme.typography
     val spacing = PlanSyncTheme.spacing
+    val localizedContext = LocalLocalizedContext.current
 
-    var newDay by remember { mutableStateOf("") }
-    var newDate by remember { mutableStateOf("") }
-    var newTime by remember { mutableStateOf("") }
+    var showDatePicker by remember { mutableStateOf(false) }
+    var pendingPickedDateUtcMillis by remember { mutableStateOf<Long?>(null) }
+    var timePickerError by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = modifier
@@ -260,7 +276,8 @@ fun GroupDetailScreen(
                         items(state.plans, key = { it.id }) { plan ->
                             AppListItem(
                                 title = plan.title,
-                                subtitle = plan.proposedVenue?.name ?: "${plan.dateOptions.size} date options",
+                                subtitle = plan.proposedVenue?.name
+                                    ?: str(R.string.group_plan_options_count, plan.dateOptions.size),
                                 onClick = { onEvent(GroupDetailEvents.OnPlanClicked(plan.id)) },
                                 leadingContent = {
                                     Box(
@@ -318,12 +335,17 @@ fun GroupDetailScreen(
                                         style = typography.label.copy(color = colors.onSurfaceSecondary),
                                     )
 
-                                    state.draftDateOptions.forEach { option ->
-                                        AppListItem(
-                                            title = "${option.dayLabel}, ${option.dateLabel}",
-                                            subtitle = option.timeLabel,
-                                            trailingContent = if (state.draftDateOptions.size > 1) {
-                                                {
+                                    if (state.draftDateOptions.isEmpty()) {
+                                        Text(
+                                            text = str(R.string.group_plan_no_options_hint),
+                                            style = typography.bodySmall.copy(color = colors.onSurfaceMuted),
+                                        )
+                                    } else {
+                                        state.draftDateOptions.forEach { option ->
+                                            AppListItem(
+                                                title = "${option.dayLabel}, ${option.dateLabel}",
+                                                subtitle = option.timeLabel,
+                                                trailingContent = {
                                                     IconActionButton(
                                                         icon = PlanSyncIcons.Close,
                                                         contentDescription = null,
@@ -332,54 +354,18 @@ fun GroupDetailScreen(
                                                         },
                                                         size = 30.dp,
                                                     )
-                                                }
-                                            } else {
-                                                null
-                                            },
-                                        )
-                                    }
-
-                                    if (state.draftDateOptions.size < state.maxDateOptionsPerPlan) {
-                                        Row(horizontalArrangement = Arrangement.spacedBy(spacing.medium)) {
-                                            AppTextField(
-                                                value = newDay,
-                                                onValueChange = { newDay = it },
-                                                placeholder = str(R.string.group_plan_day_placeholder),
-                                                modifier = Modifier.weight(1f),
-                                            )
-                                            AppTextField(
-                                                value = newDate,
-                                                onValueChange = { newDate = it },
-                                                placeholder = str(R.string.group_plan_date_placeholder),
-                                                modifier = Modifier.weight(1f),
-                                            )
-                                        }
-                                        Row(
-                                            horizontalArrangement = Arrangement.spacedBy(spacing.medium),
-                                            verticalAlignment = Alignment.CenterVertically,
-                                        ) {
-                                            AppTextField(
-                                                value = newTime,
-                                                onValueChange = { newTime = it },
-                                                placeholder = str(R.string.group_plan_time_placeholder),
-                                                modifier = Modifier.weight(1f),
-                                            )
-                                            SecondaryButton(
-                                                text = str(R.string.group_plan_add_option),
-                                                onClick = {
-                                                    onEvent(
-                                                        GroupDetailEvents.AddDraftDateOption(
-                                                            dayLabel = newDay,
-                                                            dateLabel = newDate,
-                                                            timeLabel = newTime,
-                                                        ),
-                                                    )
-                                                    newDay = ""
-                                                    newDate = ""
-                                                    newTime = ""
                                                 },
                                             )
                                         }
+                                    }
+
+                                    if (state.draftDateOptions.size < state.maxDateOptionsPerPlan) {
+                                        SecondaryButton(
+                                            text = str(R.string.group_plan_pick_datetime),
+                                            onClick = { showDatePicker = true },
+                                            leadingIcon = PlanSyncIcons.Calendar,
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
                                     }
 
                                     Row(horizontalArrangement = Arrangement.spacedBy(spacing.medium)) {
@@ -410,5 +396,168 @@ fun GroupDetailScreen(
                 }
             }
         }
+    }
+
+    if (showDatePicker) {
+        val localNow = remember { Calendar.getInstance() }
+        val currentYear = localNow.get(Calendar.YEAR)
+        val todayStartUtcMillis = remember {
+            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                clear()
+                set(
+                    localNow.get(Calendar.YEAR),
+                    localNow.get(Calendar.MONTH),
+                    localNow.get(Calendar.DAY_OF_MONTH),
+                    0,
+                    0,
+                    0,
+                )
+            }.timeInMillis
+        }
+
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = todayStartUtcMillis,
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+                    utcTimeMillis >= todayStartUtcMillis
+
+                override fun isSelectableYear(year: Int): Boolean =
+                    year >= currentYear
+            },
+        )
+
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                PrimaryButton(
+                    text = str(R.string.picker_next),
+                    onClick = {
+                        val selected = datePickerState.selectedDateMillis
+                        if (selected != null && selected >= todayStartUtcMillis) {
+                            pendingPickedDateUtcMillis = selected
+                            timePickerError = null
+                            showDatePicker = false
+                        }
+                    },
+                )
+            },
+            dismissButton = {
+                SecondaryButton(
+                    text = str(R.string.action_cancel),
+                    onClick = { showDatePicker = false },
+                    outlined = true,
+                )
+            },
+        ) {
+            DatePicker(
+                state = datePickerState,
+                title = {
+                    Text(
+                        text = str(R.string.picker_select_date_title),
+                        style = typography.headingSmall,
+                        modifier = Modifier.padding(start = 24.dp, top = 16.dp),
+                    )
+                },
+            )
+        }
+    }
+
+    val pickedDateUtc = pendingPickedDateUtcMillis
+    if (pickedDateUtc != null) {
+        val utcCal = remember(pickedDateUtc) {
+            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                timeInMillis = pickedDateUtc
+            }
+        }
+        val localNow = Calendar.getInstance()
+        val isToday = utcCal.get(Calendar.YEAR) == localNow.get(Calendar.YEAR) &&
+            utcCal.get(Calendar.MONTH) == localNow.get(Calendar.MONTH) &&
+            utcCal.get(Calendar.DAY_OF_MONTH) == localNow.get(Calendar.DAY_OF_MONTH)
+
+        val defaultHour = if (isToday) (localNow.get(Calendar.HOUR_OF_DAY) + 1).coerceAtMost(23) else 19
+        val defaultMinute = if (isToday && defaultHour == 23 && localNow.get(Calendar.HOUR_OF_DAY) == 23) 59 else 0
+
+        val timePickerState = rememberTimePickerState(
+            initialHour = defaultHour,
+            initialMinute = defaultMinute,
+        )
+
+        AlertDialog(
+            onDismissRequest = {
+                pendingPickedDateUtcMillis = null
+                timePickerError = null
+            },
+            containerColor = colors.surface,
+            title = {
+                Text(
+                    text = str(R.string.picker_select_time_title),
+                    style = typography.heading.copy(color = colors.onSurface),
+                )
+            },
+            text = {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(spacing.medium),
+                ) {
+                    TimePicker(state = timePickerState)
+                    if (timePickerError != null) {
+                        Text(
+                            text = timePickerError.orEmpty(),
+                            style = typography.bodySmall.copy(color = colors.errorText),
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                PrimaryButton(
+                    text = str(R.string.picker_confirm),
+                    onClick = {
+                        val combinedLocal = Calendar.getInstance().apply {
+                            set(Calendar.YEAR, utcCal.get(Calendar.YEAR))
+                            set(Calendar.MONTH, utcCal.get(Calendar.MONTH))
+                            set(Calendar.DAY_OF_MONTH, utcCal.get(Calendar.DAY_OF_MONTH))
+                            set(Calendar.HOUR_OF_DAY, timePickerState.hour)
+                            set(Calendar.MINUTE, timePickerState.minute)
+                            set(Calendar.SECOND, 0)
+                            set(Calendar.MILLISECOND, 0)
+                        }
+                        val epochMillis = combinedLocal.timeInMillis
+                        if (epochMillis <= System.currentTimeMillis()) {
+                            timePickerError = localizedContext.getString(R.string.msg_past_date_time)
+                        } else {
+                            val appLocale = localizedContext.resources.configuration.locales.get(0) ?: Locale.getDefault()
+                            val dateObj = Date(epochMillis)
+                            val dayRaw = SimpleDateFormat("EEEE", appLocale).format(dateObj)
+                            val dayLabel = dayRaw.replaceFirstChar {
+                                if (it.isLowerCase()) it.titlecase(appLocale) else it.toString()
+                            }
+                            val dateLabel = SimpleDateFormat("MMM d", appLocale).format(dateObj)
+                            val timeLabel = SimpleDateFormat("h:mm a", appLocale).format(dateObj)
+
+                            onEvent(
+                                GroupDetailEvents.AddDraftDateOption(
+                                    dayLabel = dayLabel,
+                                    dateLabel = dateLabel,
+                                    timeLabel = timeLabel,
+                                    scheduledAtMillis = epochMillis,
+                                ),
+                            )
+                            pendingPickedDateUtcMillis = null
+                            timePickerError = null
+                        }
+                    },
+                )
+            },
+            dismissButton = {
+                SecondaryButton(
+                    text = str(R.string.action_cancel),
+                    onClick = {
+                        pendingPickedDateUtcMillis = null
+                        timePickerError = null
+                    },
+                    outlined = true,
+                )
+            },
+        )
     }
 }

@@ -29,6 +29,7 @@ object PlanDocumentMapper {
                     dayLabel = map["dayLabel"]?.toString().orEmpty(),
                     dateLabel = map["dateLabel"]?.toString().orEmpty(),
                     timeLabel = map["timeLabel"]?.toString().orEmpty(),
+                    scheduledAtMillis = (map["scheduledAtMillis"] as? Number)?.toLong(),
                     voterIds = voterIds,
                     voterNames = voterNames,
                 )
@@ -66,14 +67,15 @@ object PlanDocumentMapper {
         )
     }
 
-    fun dateOptionToMap(option: DateOption): Map<String, Any> = mapOf(
-        "id" to option.id,
-        "dayLabel" to option.dayLabel,
-        "dateLabel" to option.dateLabel,
-        "timeLabel" to option.timeLabel,
-        "voterIds" to option.voterIds,
-        "voterNames" to option.voterNames,
-    )
+    fun dateOptionToMap(option: DateOption): Map<String, Any> = buildMap {
+        put("id", option.id)
+        put("dayLabel", option.dayLabel)
+        put("dateLabel", option.dateLabel)
+        put("timeLabel", option.timeLabel)
+        option.scheduledAtMillis?.let { put("scheduledAtMillis", it) }
+        put("voterIds", option.voterIds)
+        put("voterNames", option.voterNames)
+    }
 
     fun venueToMap(venue: Venue): Map<String, Any> = mapOf(
         "id" to venue.id,

@@ -270,13 +270,15 @@ private fun StyledMapCanvas(
     val primary = PlanSyncTheme.colors.primary
     val accent = PlanSyncTheme.colors.accent
     val onPrimary = PlanSyncTheme.colors.onPrimary
+    val isDark = PlanSyncTheme.colors.isDark
+    val pinInnerInactive = PlanSyncTheme.colors.secondary
 
     Canvas(modifier = Modifier.fillMaxSize()) {
-        // Dark city map background
-        drawRect(color = Color(0xFF0E1928))
-        val roadColor = Color(0xFF192A46)
-        val mainRoadColor = Color(0xFF1E3357)
-        val blockColor = Color(0xFF0A1320)
+        val bgColor = if (isDark) Color(0xFF0E1928) else Color(0xFFE6EEF8)
+        val roadColor = if (isDark) Color(0xFF192A46) else Color(0xFFFFFFFF)
+        val mainRoadColor = if (isDark) Color(0xFF1E3357) else Color(0xFFCBD8EA)
+        val blockColor = if (isDark) Color(0xFF0A1320) else Color(0xFFD5E1F0)
+        drawRect(color = bgColor)
 
         // Blocks
         for (row in 0..2) {
@@ -314,7 +316,7 @@ private fun StyledMapCanvas(
                 center = center,
             )
             drawCircle(
-                color = if (selected) onPrimary else Color(0xFF231B44),
+                color = if (selected) onPrimary else pinInnerInactive,
                 radius = radius * 0.42f,
                 center = center,
             )

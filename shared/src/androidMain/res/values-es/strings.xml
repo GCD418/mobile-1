@@ -24,6 +24,7 @@
     <string name="dashboard_pending_votes">Votaciones Pendientes</string>
     <string name="dashboard_active_badge">%1$d activas</string>
     <string name="dashboard_voted_progress">%1$d/%2$d votaron</string>
+    <string name="dashboard_plan_options_meta">%1$s · %2$d opciones</string>
     <string name="dashboard_members_count">%1$d miembros</string>
     <string name="dashboard_member_single">1 miembro</string>
     <string name="dashboard_notifications_on">Notificaciones activas</string>
@@ -43,7 +44,7 @@
     <!-- Status Badges -->
     <string name="status_voting">VOTACIÓN</string>
     <string name="status_confirmed">CONFIRMADO</string>
-    <string name="badge_leading">LÍDER</string>
+    <string name="badge_leading">Fecha principal</string>
     <string name="badge_live">EN VIVO</string>
 
     <!-- Create / Join Group -->
@@ -80,10 +81,13 @@
     <string name="group_plan_title_label">Título del plan</string>
     <string name="group_plan_title_placeholder">ej. Cena del Viernes</string>
     <string name="group_plan_options_label">Opciones de fecha (%1$d/%2$d)</string>
-    <string name="group_plan_add_option">Agregar Opción de Fecha</string>
-    <string name="group_plan_day_placeholder">Día (ej. Domingo)</string>
-    <string name="group_plan_date_placeholder">Fecha (ej. 16 Ago)</string>
-    <string name="group_plan_time_placeholder">Hora (ej. 6:30 PM)</string>
+    <string name="group_plan_options_count">%1$d opciones de fecha</string>
+    <string name="group_plan_pick_datetime">Elegir fecha y hora</string>
+    <string name="picker_select_date_title">Elegir fecha</string>
+    <string name="picker_select_time_title">Elegir hora</string>
+    <string name="picker_next">Siguiente</string>
+    <string name="picker_confirm">Confirmar</string>
+    <string name="group_plan_no_options_hint">Agrega al menos una fecha y hora futura.</string>
     <string name="group_plan_submit">Publicar Plan</string>
 
     <!-- Plan Detail -->
@@ -130,6 +134,7 @@
     <string name="msg_invite_copied">Código copiado al portapapeles.</string>
     <string name="msg_empty_plan_title">Por favor ingresa un título para el plan.</string>
     <string name="msg_empty_date_options">Agrega al menos una opción de fecha.</string>
+    <string name="msg_past_date_time">No puedes seleccionar una fecha u hora en el pasado.</string>
     <string name="msg_plan_limit_reached">Este grupo alcanzó el límite de %1$d planes activos.</string>
     <string name="msg_date_options_limit">Puedes agregar hasta %1$d opciones de fecha por plan.</string>
     <string name="msg_venue_suggestions_disabled">Las sugerencias de lugares están desactivadas.</string>

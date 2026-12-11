@@ -67,6 +67,7 @@ fun UiMessage.resolve(): String = when (this) {
     UiMessage.InviteCodeCopied -> str(R.string.msg_invite_copied)
     UiMessage.EmptyPlanTitle -> str(R.string.msg_empty_plan_title)
     UiMessage.EmptyDateOptions -> str(R.string.msg_empty_date_options)
+    UiMessage.PastDateTimeNotAllowed -> str(R.string.msg_past_date_time)
     is UiMessage.PlanLimitReached -> str(R.string.msg_plan_limit_reached, maxPlans)
     is UiMessage.DateOptionsLimitReached -> str(R.string.msg_date_options_limit, maxOptions)
     UiMessage.VenueSuggestionsDisabled -> str(R.string.msg_venue_suggestions_disabled)

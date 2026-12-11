@@ -31,6 +31,7 @@ class GroupDetailViewModel(
     private val observeGroupDetail: ObserveGroupDetailUseCase,
     private val observeGroupPlans: ObserveGroupPlansUseCase,
     private val createPlan: CreatePlanUseCase,
+    private val currentTimeMillis: () -> Long = { 0L },
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
@@ -94,8 +95,10 @@ class GroupDetailViewModel(
             }
             is GroupDetailEvents.AddDraftDateOption -> addDraftDateOption(event)
             is GroupDetailEvents.RemoveDraftDateOption -> _state.update { current ->
-                if (current.draftDateOptions.size <= 1) current
-                else current.copy(draftDateOptions = current.draftDateOptions.filterNot { it.id == event.optionId })
+                current.copy(
+                    draftDateOptions = current.draftDateOptions.filterNot { it.id == event.optionId },
+                    error = null,
+                )
             }
             GroupDetailEvents.SubmitCreatePlan -> submitPlan()
             GroupDetailEvents.OnCopyInviteCode -> {
@@ -117,14 +120,20 @@ class GroupDetailViewModel(
             }
             return
         }
+        val now = currentTimeMillis()
+        if (event.scheduledAtMillis != null && now > 0L && event.scheduledAtMillis <= now) {
+            _state.update { it.copy(error = UiMessage.PastDateTimeNotAllowed) }
+            return
+        }
         val day = event.dayLabel.trim().ifEmpty { "Option ${current.draftDateOptions.size + 1}" }
         val date = event.dateLabel.trim().ifEmpty { "TBD" }
         val time = event.timeLabel.trim().ifEmpty { "8:00 PM" }
         val newOption = DraftDateOption(
-            id = "opt_${current.draftDateOptions.size + 1}_${day.hashCode()}",
+            id = "opt_${current.draftDateOptions.size + 1}_${day.hashCode()}_${event.scheduledAtMillis ?: 0L}",
             dayLabel = day,
             dateLabel = date,
             timeLabel = time,
+            scheduledAtMillis = event.scheduledAtMillis,
         )
         _state.update {
             it.copy(draftDateOptions = it.draftDateOptions + newOption, error = null)
@@ -147,6 +156,7 @@ class GroupDetailViewModel(
                         dayLabel = draft.dayLabel,
                         dateLabel = draft.dateLabel,
                         timeLabel = draft.timeLabel,
+                        scheduledAtMillis = draft.scheduledAtMillis,
                     )
                 }
                 val created = createPlan(
@@ -169,6 +179,7 @@ class GroupDetailViewModel(
                 val msg = when (exception.reason) {
                     ValidationReason.EMPTY_PLAN_TITLE -> UiMessage.EmptyPlanTitle
                     ValidationReason.EMPTY_DATE_OPTIONS -> UiMessage.EmptyDateOptions
+                    ValidationReason.PAST_DATE_TIME -> UiMessage.PastDateTimeNotAllowed
                     else -> UiMessage.UnexpectedError(exception.message)
                 }
                 _state.update { it.copy(error = msg) }

@@ -5,6 +5,7 @@ enum class ValidationReason {
     INVALID_INVITE_CODE,
     EMPTY_PLAN_TITLE,
     EMPTY_DATE_OPTIONS,
+    PAST_DATE_TIME,
     EMPTY_DISPLAY_NAME,
     EMPTY_VENUE_NAME,
 }

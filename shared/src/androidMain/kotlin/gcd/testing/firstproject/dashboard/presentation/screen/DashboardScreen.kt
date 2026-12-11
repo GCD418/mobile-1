@@ -373,7 +373,11 @@ fun DashboardScreen(
                                 }
 
                                 Text(
-                                    text = "${plan.groupName} · ${plan.dateOptions.size} options",
+                                    text = str(
+                                        R.string.dashboard_plan_options_meta,
+                                        plan.groupName,
+                                        plan.dateOptions.size,
+                                    ),
                                     style = typography.bodySmall.copy(color = colors.onSurfaceMuted),
                                 )
 

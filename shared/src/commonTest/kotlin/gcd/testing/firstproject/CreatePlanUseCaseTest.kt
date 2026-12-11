@@ -3,7 +3,9 @@ package gcd.testing.firstproject
 import gcd.testing.firstproject.core.auth.UserProfile
 import gcd.testing.firstproject.core.config.AppRemoteConfig
 import gcd.testing.firstproject.core.domain.DateOptionsLimitException
+import gcd.testing.firstproject.core.domain.InvalidInputException
 import gcd.testing.firstproject.core.domain.PlanLimitReachedException
+import gcd.testing.firstproject.core.domain.ValidationReason
 import gcd.testing.firstproject.fakes.FakePlanRepository
 import gcd.testing.firstproject.fakes.FakeRemoteConfigRepository
 import gcd.testing.firstproject.plans.domain.model.DateOption
@@ -76,5 +78,48 @@ class CreatePlanUseCaseTest {
             )
         }
         assertEquals(2, exception.maxOptions)
+    }
+
+    @Test
+    fun rejectsDateOptionsInThePast() = runTest {
+        val repo = FakePlanRepository()
+        val configRepo = FakeRemoteConfigRepository()
+        val now = 5_000_000L
+        val useCase = CreatePlanUseCase(repo, configRepo) { now }
+
+        val exception = assertFailsWith<InvalidInputException> {
+            useCase(
+                groupId = "grp_1",
+                groupName = "Foodies",
+                rawTitle = "Late Lunch",
+                creator = creator,
+                dateOptions = listOf(
+                    DateOption("opt_past", "Monday", "Aug 10", "1:00 PM", scheduledAtMillis = now - 60_000L),
+                ),
+                activePlansCount = 0,
+            )
+        }
+        assertEquals(ValidationReason.PAST_DATE_TIME, exception.reason)
+    }
+
+    @Test
+    fun acceptsDateOptionsInTheFuture() = runTest {
+        val repo = FakePlanRepository()
+        val configRepo = FakeRemoteConfigRepository()
+        val now = 5_000_000L
+        val useCase = CreatePlanUseCase(repo, configRepo) { now }
+
+        val plan = useCase(
+            groupId = "grp_1",
+            groupName = "Foodies",
+            rawTitle = "Future Dinner",
+            creator = creator,
+            dateOptions = listOf(
+                DateOption("opt_future", "Tuesday", "Aug 11", "7:00 PM", scheduledAtMillis = now + 3_600_000L),
+            ),
+            activePlansCount = 0,
+        )
+        assertEquals(1, plan.dateOptions.size)
+        assertEquals(now + 3_600_000L, plan.dateOptions.first().scheduledAtMillis)
     }
 }

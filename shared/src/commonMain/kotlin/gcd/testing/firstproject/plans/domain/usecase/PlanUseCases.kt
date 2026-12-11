@@ -87,6 +87,9 @@ class CreatePlanUseCase(
         }
 
         val now = currentTimeMillis()
+        if (now > 0L && dateOptions.any { it.scheduledAtMillis != null && it.scheduledAtMillis <= now }) {
+            throw InvalidInputException(ValidationReason.PAST_DATE_TIME)
+        }
         val expiresAt = if (now > 0L) {
             now + config.votingWindowHours * 3_600_000L
         } else {
